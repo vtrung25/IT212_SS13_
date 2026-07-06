@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:technova_db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  jwt:
+    # 256-bit key for HMAC-SHA256 (Base64 encoded string: "TechNovaSecretKeyForSmartEShopJWTAuthenticationSecured2026")
+    # This secret must be at least 256 bits (32 bytes) long.
+    secret: dGVjaG5vdmEtc21hcnQtZXNob3Atc2VjdXJlLWtleS0yMDI2LXRlY2hub3ZhLXNtYXJ0LWVzaG9wLXNlY3VyZS1rZXktMjAyNg==
+    # 1 day in milliseconds (86,400,000 ms)
+    expiration-ms: 86400000

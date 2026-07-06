@@ -1,0 +1,35 @@
+BỐI CẢNH VÀ YÊU CẦU TỪ KHÁCH HÀNG (CUSTOMER SCENARIO)
+1. Khách hàng: Công ty Bán lẻ thiết bị điện tử "TechNova".
+2. Vấn đề hiện tại:
+TechNova đang quản lý bán hàng hoàn toàn bằng sổ sách và Excel. Giám đốc muốn xây dựng một hệ thống "Smart E-Shop (Shop AI)" để số hóa toàn bộ quy trình.
+3. Bản ghi chép yêu cầu thô từ buổi họp với Giám đốc (Raw Requirements):
+"Tôi muốn một cái hệ thống web để bán hàng. Khách hàng có thể lên đó xem điện thoại, laptop, bỏ vào giỏ hàng rồi thanh toán. Cơ mà trước khi mua họ phải đăng ký tài khoản và đăng nhập nhé. Hệ thống phải bảo mật, không được để lộ thông tin khách.
+Về phần nhân viên của tôi, họ cần một trang quản trị (Admin). Trong đó, nhân viên kho thì chỉ được thêm, sửa, xóa sản phẩm. Còn quản lý (Manager) thì được xem thống kê doanh thu và cấp quyền cho nhân viên khác. Khách hàng tuyệt đối không được mò vào trang của Admin. Hệ thống sau này dự kiến có hàng chục ngàn người truy cập cùng lúc nên API phải chạy nhanh, cơ sở dữ liệu không được sập."
+
+
+Bạn đóng vai Senior BA , bóc tách yêu cầu phía trên thành Các tác nhân (Actors), Yêu cầu chức năng (Functional - FR), Yêu cầu phi chức năng (Non-functional - NFR).
+
+
+sinh mã code Mermaid để vẽ:
+Sơ đồ Use Case tổng quan.
+Sơ đồ thực thể kết nối Cơ sở dữ liệu (ERD) bao gồm các bảng cốt lõi: Users, Roles, Products, Orders, Order_Items.
+
+
+ tổng hợp các phân tích trên thành một tài liệu Software Requirements Specification (SRS) chuẩn IEEE. (Có các mục Scope, Overall Description, Specific Requirements...).
+
+
+Dựa trên tài liệu SRS đã có
+
+Khởi tạo và Thiết kế Database (JPA/Hibernate):
+sinh các class Entity tương ứng với ERD.
+Yêu cầu kỹ thuật bắt buộc: xử lý triệt để bài toán N+1 Query khi thiết kế quan hệ (VD: Một User có nhiều Role, một Order có nhiều Items). Bắt buộc phải áp dụng FetchType.LAZY và @EntityGraph trong Repository.
+Xây dựng luồng Bảo mật (Security & RBAC):
+Prompt AI sinh mã cấu hình Spring Security 6 và JWT (JSON Web Token).
+Hiện thực hóa yêu cầu phân quyền từ khách hàng:
+API /api/v1/public/: Ai cũng vào được (xem sản phẩm).
+API /api/v1/admin/products: Yêu cầu quyền STAFF hoặc MANAGER.
+API /api/v1/admin/users: Yêu cầu quyền MANAGER.
+Cấu hình Custom Exception để trả về lỗi 401 (Unauthorized) và 403 (Forbidden) dưới định dạng JSON thay vì lỗi mặc định của Spring.
+Phát triển Core Business Logic:
+sinh code cho các tầng Controller, Service, DTO.
+Bắt buộc có Data Validation (ví dụ: Tên sản phẩm không được trống, giá tiền phải > 0).
